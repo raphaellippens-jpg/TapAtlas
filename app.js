@@ -7,7 +7,7 @@ let data,countries,features,ctx,canvas,mapW=0,mapH=0,lang="en",chapter="Europe",
 let hist=(()=>{try{return JSON.parse(localStorage.getItem("atlas-offline-history"))||{correct:[],wrong:[],attempts:0,hits:0}}catch{return {correct:[],wrong:[],attempts:0,hits:0}}})();
 const $=id=>document.getElementById(id), tr=k=>T[lang][k]||T.en[k];
 function cname(c){return c[lang]||c.name}
-function cap(c){return c.capital||""}
+function cap(c){return lang==="nl"?(c.capital_nl||c.capital||""):lang==="fr"?(c.capital_fr||c.capital||""):(c.capital||"")}
 function norm(s){return (s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"")}
 function chapterList(){return countries.filter(c=>chapter==="World"||c.region===chapter)}
 function polys(g){if(g.type==="Polygon")return [g.coordinates];if(g.type==="MultiPolygon")return g.coordinates;return []}

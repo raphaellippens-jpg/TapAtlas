@@ -6,7 +6,7 @@ This version bundles the map geometry and country/capital dataset locally. It do
 - `index.html`
 - `styles.css`
 - `app.js`
-- `countries.json` (bundled map polygons, country names, capitals and regions)
+- `countries.json` (bundled map polygons, country names, localized capital names and regions)
 
 ## GitHub Pages
 1. Extract this ZIP.
@@ -17,7 +17,7 @@ This version bundles the map geometry and country/capital dataset locally. It do
 
 ## Features
 - Europe, Asia, North America, South America, Oceania, Africa and World.
-- English, Dutch and French interface and country names.
+- English, Dutch and French interface, country names and capital names.
 - Find-country map mode and country-plus-capital typing mode.
 - Correct/incorrect history, score, accuracy, streak, retry incorrect answers.
 - Microstates excluded from capital questions.
