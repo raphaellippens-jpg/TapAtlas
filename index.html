@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AtlasTap — Geography Trainer</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AtlasTap home"><span class="brand-mark">◎</span> AtlasTap</a>
+    <div class="top-controls">
+      <label class="sr-only" for="language">Language</label>
+      <select id="language" aria-label="Language">
+        <option value="en">English</option><option value="nl">Nederlands</option><option value="fr">Français</option>
+      </select>
+      <button id="resetProgress" class="quiet-button" type="button">Reset progress</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow" id="eyebrow">YOUR WORLD, YOUR KNOWLEDGE</p>
+        <h1 id="pageTitle">Learn the world.<br><span>One country at a time.</span></h1>
+        <p class="subheading" id="pageSubtitle">Pick a chapter, choose a challenge, and build your geography knowledge.</p>
+      </div>
+      <div class="stats-strip">
+        <div><strong id="statDone">0</strong><span id="labelDone">Answered</span></div>
+        <div><strong id="statAccuracy">—</strong><span id="labelAccuracy">Accuracy</span></div>
+        <div><strong id="statStreak">0</strong><span id="labelStreak">Current streak</span></div>
+      </div>
+    </section>
+
+    <section class="chapter-panel">
+      <div class="section-heading"><h2 id="chapterHeading">Choose a chapter</h2><span id="countryCount" class="muted"></span></div>
+      <div class="chapters" id="chapters">
+        <button class="chapter active" data-chapter="Europe">🌍 <span>Europe</span></button>
+        <button class="chapter" data-chapter="Asia">🌏 <span>Asia</span></button>
+        <button class="chapter" data-chapter="North America">🌎 <span>North America</span></button>
+        <button class="chapter" data-chapter="South America">🌎 <span>South America</span></button>
+        <button class="chapter" data-chapter="Oceania">🏝️ <span>Oceania</span></button>
+        <button class="chapter" data-chapter="Africa">🌍 <span>Africa</span></button>
+        <button class="chapter world" data-chapter="World">🗺️ <span>World</span></button>
+      </div>
+    </section>
+
+    <section class="quiz-layout">
+      <div class="map-card">
+        <div class="map-toolbar">
+          <div><span class="live-dot"></span><span id="mapStatus">Loading world map…</span></div>
+          <button id="zoomReset" class="icon-button" title="Reset map view" aria-label="Reset map view">⌖</button>
+        </div>
+        <div id="map" role="application" aria-label="Interactive world map"></div>
+        <div class="map-legend"><span><i class="legend-dot target"></i><span id="legendTarget">Highlighted country</span></span><span><i class="legend-dot normal"></i><span id="legendOther">Other countries</span></span></div>
+      </div>
+
+      <aside class="quiz-card">
+        <div class="mode-switch" role="group" aria-label="Quiz mode">
+          <button class="mode active" data-mode="tap" id="modeTap">📍 <span>Find country</span></button>
+          <button class="mode" data-mode="type" id="modeType">✍️ <span>Name + capital</span></button>
+        </div>
+        <div class="question-area">
+          <p class="eyebrow" id="questionLabel">YOUR QUESTION</p>
+          <h2 id="question">Choose a chapter to begin</h2>
+          <p id="questionHint" class="muted">The map and questions will appear here.</p>
+        </div>
+
+        <div id="answerFields" class="answer-fields hidden">
+          <label for="countryAnswer" id="countryLabel">Country</label>
+          <input id="countryAnswer" autocomplete="off" placeholder="Type the country name">
+          <label for="capitalAnswer" id="capitalLabel">Capital</label>
+          <input id="capitalAnswer" autocomplete="off" placeholder="Type its capital">
+          <button id="submitTyped" class="primary-button" type="button">Check answers</button>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="quiz-actions">
+          <button id="skipQuestion" class="secondary-button" type="button">Skip</button>
+          <button id="nextQuestion" class="primary-button" type="button" disabled>Next question →</button>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-copy"><span id="progressLabel">Chapter progress</span><strong id="progressText">0 / 0</strong></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading"><h2 id="reviewHeading">Your answer history</h2><span class="muted" id="reviewSubheading">Review what you know and what needs practice.</span></div>
+      <div class="review-grid">
+        <article class="review-card correct-card"><div class="review-title"><span>✓</span><h3 id="correctHeading">Correct</h3><b id="correctCount">0</b></div><ul id="correctList"><li class="empty">Nothing here yet.</li></ul></article>
+        <article class="review-card wrong-card"><div class="review-title"><span>✕</span><h3 id="wrongHeading">Needs practice</h3><b id="wrongCount">0</b></div><ul id="wrongList"><li class="empty">Nothing here yet.</li></ul><button id="retryWrong" class="text-button" type="button" disabled>Practise incorrect answers →</button></article>
+      </div>
+    </section>
+    <p class="footnote" id="footnote">Country borders and reference data are loaded from public datasets. Some disputed borders and naming conventions may differ between sources. Microstates are excluded from capital questions.</p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+  <script src="app.js"></script>
+</body>
+</html>
